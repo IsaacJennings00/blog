@@ -83,6 +83,17 @@ make publish
 
 This copies published Markdown to `../sky/content/posts/`, upserts posts in the live Sky database on `root@home`, and clears Nitro's ISR cache. Future-dated posts are skipped. It does not delete posts or deploy frontend code. Override the SSH target with `HOST=user@server`.
 
+### Verify publication
+
+1. Confirm `make publish` reports `Published … change(s); ISR revalidated (…)`, or that all posts are already up to date.
+2. Open [the public index](https://isaacjennings.org/blog) and confirm the post is listed.
+3. Follow the post link and confirm its title and body render at `https://isaacjennings.org/blog/your-title`.
+4. Run `make dry-run` again if needed; the post should now report `UNCHANGED`.
+
+If a post is missing after a successful build or rsync, run `make dry-run`: a `NEW` entry means it has not reached the live database. Use `make publish`, not another build or an upload of `out/`. A `framer-motion` bundler directive warning is not evidence that the post was published or that the newly built frontend was deployed.
+
+On 2026-11-30, this process published “Attempting to Decode Superintelligence”; its listing and article body were verified in the live browser.
+
 ### Build or deploy Sky UI changes
 
 `make build` builds the Sky frontend into `../sky/.output/`, strips source maps, recompresses assets, and updates the Nitro asset manifest. It requires the Node/pnpm versions declared in `../sky/package.json`; it does not publish posts.

@@ -1,9 +1,9 @@
 # Isaac's Blog
 
-A static blog for [blog.isaacjennings.org](https://blog.isaacjennings.org).
+Markdown sources and a local preview for [isaacjennings.org/blog](https://isaacjennings.org/blog), published through Sky.
 The generator, layout, and editor are adapted from [Veit Heller's blog](https://github.com/hellerve/blog).
 
-Posts are Markdown files. `publish.py` turns them into HTML, an index, and an RSS feed. [blargl](blargl/) is the split-pane Markdown editor used to write and save those files.
+Posts are Markdown files. `publish.py` turns them into local preview HTML, an index, and an RSS feed. [blargl](blargl/) is the split-pane Markdown editor used to write and save those files.
 
 ## First-time setup
 
@@ -25,9 +25,9 @@ make serve
 
 That builds the site into `out/` and serves it. Saving from the editor writes a file to `posts/` and rebuilds.
 
-To build without serving: `make build` (or `python3 publish.py` inside the virtualenv).
+To build the local preview without serving: `make static-build` (or `python3 publish.py` inside the virtualenv).
 
-The finished site is the `out/` folder. That is what you deploy.
+The generated `out/` folder is only a local preview. Do not deploy it to production.
 
 ## Writing a post
 
@@ -36,20 +36,23 @@ See [PUBLISHING.md](PUBLISHING.md) for the editor workflow. In short:
 1. Open `/blargl/`
 2. Give the post a title and write Markdown in the left pane
 3. Save (the button, or ⌘S / Ctrl+S)
-4. Deploy `out/`
+4. Run `make dry-run`, then `make publish`
+5. Verify the post at `https://isaacjennings.org/blog/your-title`
 
-Images go in `assets/` and are referenced as `/assets/your-file.png`.
+Local preview images go in `assets/` and are referenced as `/assets/your-file.png`. For production, upload images through Sky and use the returned URL.
 
-## Deploying to blog.isaacjennings.org
+## Publishing to isaacjennings.org/blog
 
-`out/` is a plain static site, deployed by rsyncing it to the VPS (`root@home`) serving `blog.isaacjennings.org`:
+Publish new and edited posts to the live Sky database on `root@home`:
 
 ```sh
-make build
-rsync -avz --delete out/ root@home:/var/www/blog/
+make dry-run
+make publish
 ```
 
-Use `rsync -avzn --delete --itemize-changes ...` first to preview what would change.
+Publishing also copies Markdown to `../sky/content/posts/` and clears Nitro's ISR cache. Future-dated posts are skipped; existing posts are not deleted. See [PUBLISHING.md](PUBLISHING.md) for details.
+
+`make build` builds Sky's frontend into `../sky/.output/`; it neither publishes posts nor deploys the frontend. The retired `blog.isaacjennings.org` subdomain redirects to the main site, so rsyncing `out/` to its old web root does not update the public blog.
 
 ## Layout of this repo
 
@@ -63,7 +66,7 @@ layout.html      template for a single post
 index_layout.html  template for the homepage
 feed_tpl.rss     RSS template
 style.css        post styles (Charter, same system as the original)
-out/             generated site (not committed)
+out/             generated local preview (not committed)
 ```
 
-Post filenames become URLs: `posts/Going_Static.md` publishes at `/Going_Static.html`.
+Post filenames become URLs: `posts/Going_Static.md` previews locally at `/Going_Static.html` and publishes at `https://isaacjennings.org/blog/going-static`.
