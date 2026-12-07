@@ -3,6 +3,8 @@ title: "Small Courage in an Assisted Environment"
 date: 2026-12-07
 ---
 
+#self
+
 The delivery truck is three minutes away. The app shows a blue dot sliding along the street you have never needed to name. You stay inside. When the doorbell rings the package is already in your hands, the address found, the route optimised, traffic absorbed by a system that asked nothing of you. You got the outcome. While you did none of the finding.
 
 That is the ordinary exchange inside an assisted environment. The tools like maps, recommendation engines, writing models, protective defaults are built to remove friction so the result arrives intact. The hidden subtraction is the unused capacity. Judgment that is never required grows thinner. A route that is always calculated remains unfamiliar. How often do you remember the way somewhere, if you used smartphone navigation? Arrival is real; the ability to arrive without the system is what atrophies.
