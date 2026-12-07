@@ -3,6 +3,8 @@
 Markdown sources and a local preview for [isaacjennings.org/blog](https://isaacjennings.org/blog), published through Sky.
 The generator, layout, and editor are adapted from [Veit Heller's blog](https://github.com/hellerve/blog).
 
+**Licensing:** this repo is the writing/preview toolchain (Unlicense). The live site software is a modified [sora-to-ki](https://github.com/Koimsurai/sora-to-ki) under AGPL-3.0; corresponding source is **[IsaacJennings00/isaacjennings.org](https://github.com/IsaacJennings00/isaacjennings.org)**. Posts and other content remain all rights reserved.
+
 Posts are Markdown files. `publish.py` turns them into local preview HTML, an index, and an RSS feed. [blargl](blargl/) is the split-pane Markdown editor used to write and save those files.
 
 ## First-time setup
